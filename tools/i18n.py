@@ -42,11 +42,11 @@ L_EN = f"""const L = {{
   loading: 'Inflating balloons',
   starting: "Let's party",
   themes: {{
-    roseGold: ['Coral', 'Warm coral and peach tones — a cheerful start that suits any theme.'],
-    pinkBlush: ['Candy Pink', 'Sweet pink and strawberry tones — for princess & unicorn parties.'],
-    voltLime: ['Sunshine Yellow', 'Happy sunshine yellow — for dinosaur & safari parties.'],
-    arcticBlue: ['Ice Blue', 'Crystal-clear light blue — for snow princess & ocean parties.'],
-    royal: ['Royal Blue', 'Vivid cobalt blue — for space & superhero parties.'],
+    roseGold: ['Dusty Rose', 'Soft rose and powder tones — an elegant start that suits any theme.'],
+    pinkBlush: ['Pearl', 'Pearl white and light powder — for princess & unicorn parties.'],
+    voltLime: ['Champagne', 'Warm champagne and gold tones — for chic, elegant celebrations.'],
+    arcticBlue: ['Sage', 'Natural sage green — for safari & woodland parties.'],
+    royal: ['Lilac', 'Light lilac and lavender — for fairy & space parties.'],
   }},
 }};"""
 
@@ -71,11 +71,11 @@ L_AR = f"""const L = {{
   loading: 'ننفخ البالونات',
   starting: 'لتبدأ الحفلة',
   themes: {{
-    roseGold: ['المرجاني', 'درجات المرجاني والخوخي الدافئة — بداية مبهجة تناسب كل ثيم.'],
-    pinkBlush: ['وردي السكاكر', 'درجات الوردي والفراولة اللطيفة — لحفلات الأميرات ووحيد القرن.'],
-    voltLime: ['أصفر شمسي', 'أصفر مشمس مبهج — لحفلات الديناصورات والسفاري.'],
-    arcticBlue: ['أزرق جليدي', 'أزرق فاتح صافٍ كالكريستال — لحفلات أميرة الثلج والبحر.'],
-    royal: ['الأزرق الملكي', 'أزرق كوبالتي زاهٍ — لحفلات الفضاء والأبطال الخارقين.'],
+    roseGold: ['الوردي الهادئ', 'درجات الورد والبودرة الناعمة — بداية أنيقة تناسب كل ثيم.'],
+    pinkBlush: ['اللؤلؤي', 'أبيض لؤلؤي وبودرة فاتحة — لحفلات الأميرات ووحيد القرن.'],
+    voltLime: ['الشمبانيا', 'درجات الشمبانيا والذهبي الدافئة — للاحتفالات الأنيقة.'],
+    arcticBlue: ['المريمية', 'أخضر المريمية الطبيعي — لحفلات السفاري والغابة.'],
+    royal: ['الليلكي', 'ليلكي فاتح ولافندر — لحفلات الجنيات والفضاء.'],
   }},
 }};"""
 
@@ -443,7 +443,7 @@ def build(lang):
     swap(' title="English">', ' title="English" aria-current="page">' if lang == 'en' else ' title="English">')
     if lang == 'ar':
         swap(' title="العربية">', ' title="العربية" aria-current="page">')
-        swap('family=JetBrains+Mono:wght@500;700&display=swap', 'family=JetBrains+Mono:wght@500;700&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap')
+        swap('family=JetBrains+Mono:wght@500;700&display=swap', 'family=JetBrains+Mono:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap')
 
     os.makedirs(os.path.join(ROOT, lang), exist_ok=True)
     open(os.path.join(ROOT, lang, 'index.html'), 'w', encoding='utf-8').write(out)
