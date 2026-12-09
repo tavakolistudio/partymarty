@@ -25,3 +25,5 @@
 
 ## Sayfalar
 - [Ana sayfa](https://partimarti.com.tr/): Hizmetler, hizmet bölgesi, paketler, galeri, sıkça sorulan sorular ve teklif formu
+- [English](https://partimarti.com.tr/en/): The same page in English
+- [العربية](https://partimarti.com.tr/ar/): The same page in Arabic
