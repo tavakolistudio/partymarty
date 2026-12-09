@@ -1456,6 +1456,9 @@ function createScene(container, ballColor, onReady) {
   const palHero = palette;
   const palLime = getDynamicColors('#D4B98A');
   const palPink = getDynamicColors('#F2D4D7');
+  // "Ve şimdi, parti başlasın!": a third of the balloons turn pearl white, a third black
+  const MONO = [new THREE.Color('#F7F3EE'), new THREE.Color('#1C1719')];
+  const monoTmp = new THREE.Color();
   const ROLES = ['pastel', 'light', 'medium', 'deep', 'glass'];
   const curPal = { pastel: new THREE.Color(), light: new THREE.Color(), medium: new THREE.Color(),
     deep: new THREE.Color(), glass: new THREE.Color() };
@@ -1519,7 +1522,7 @@ function createScene(container, ballColor, onReady) {
       id: i, radius, mass,
       position: new THREE.Vector3(0, 0, 0),
       velocity: new THREE.Vector3(),
-      meshGroup: group, sphere: sphereMesh, material: sphereMat, role, isGlass,
+      meshGroup: group, sphere: sphereMesh, material: sphereMat, role, isGlass, mono: i % 3,
       visualScale: radius, color,
       restPosition: new THREE.Vector3(0, 0, 0),
       shapeTarget: new THREE.Vector3(),
@@ -1636,6 +1639,7 @@ function createScene(container, ballColor, onReady) {
 
     const bLime = smoothstep(0.55, 1.05, progress);
     const bPink = smoothstep(1.40, 1.95, progress);
+    const bMono = smoothstep(2.35, 2.85, progress);
     for (const role of ROLES) {
       curPal[role].copy(palHero[role]).lerp(palLime[role], bLime).lerp(palPink[role], bPink);
     }
@@ -1717,8 +1721,14 @@ function createScene(container, ballColor, onReady) {
       b.position.addScaledVector(b.velocity, 1);
 
       const c = b.isGlass ? curPal.glass : curPal[b.role];
-      b.material.color.copy(c);
-      if (!isBlack) b.material.emissive.copy(c);
+      if (bMono > 0 && b.mono < 2) {
+        monoTmp.copy(c).lerp(MONO[b.mono], bMono);
+        b.material.color.copy(monoTmp);
+        if (!isBlack) b.material.emissive.copy(monoTmp).multiplyScalar(b.mono === 1 ? 1 - bMono : 1);
+      } else {
+        b.material.color.copy(c);
+        if (!isBlack) b.material.emissive.copy(c);
+      }
 
       b.material.opacity = flyF > 0.001
         ? 1 - smoothstep(camZ - 2.6, camZ - 0.3, b.position.z)
