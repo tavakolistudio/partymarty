@@ -1,6 +1,6 @@
-# Party Marty
+# Parti Marti
 
-> Party Marty, Yalova'da (Türkiye) çocuk doğum günleri için süsleme ve parti kurulum hizmeti veren bir markadır. Yalova Merkez'deki Oyun Moyun çocuk oyun alanının parti markasıdır. Hizmet bölgesi: Yalova Merkez, Çiftlikköy ve Kadıköy.
+> Parti Marti, Yalova'da (Türkiye) çocuk doğum günleri için süsleme ve parti kurulum hizmeti veren bir markadır. Yalova Merkez'deki Oyun Moyun çocuk oyun alanının parti markasıdır. Hizmet bölgesi: Yalova Merkez, Çiftlikköy ve Kadıköy.
 
 ## Hizmetler
 - Her türlü konsept balon süsleme: organik balon zinciri, balon takı, balon kapı ve kemerler, rakam ve harf folyo balonlar, uçan (helyum) balon buketleri, tavan balonları
@@ -24,4 +24,4 @@
 - Oyun Moyun: http://www.oyunmoyun.tr/
 
 ## Sayfalar
-- [Ana sayfa](https://partymarty.tavakolistudio.workers.dev/): Hizmetler, hizmet bölgesi, paketler, galeri, sıkça sorulan sorular ve teklif formu
+- [Ana sayfa](https://partimarti.com.tr/): Hizmetler, hizmet bölgesi, paketler, galeri, sıkça sorulan sorular ve teklif formu
