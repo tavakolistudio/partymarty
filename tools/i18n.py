@@ -42,10 +42,11 @@ L_EN = f"""const L = {{
   loading: 'Inflating balloons',
   starting: "Let's party",
   themes: {{
-    roseGold: ['Royal Blue', 'Vivid cobalt-blue balloons on a pearl-white backdrop.'],
+    roseGold: ['Coral', 'Warm coral and peach tones — a cheerful start that suits any theme.'],
     pinkBlush: ['Candy Pink', 'Sweet pink and strawberry tones — for princess & unicorn parties.'],
-    voltLime: ['Lemon Yellow', 'Energetic neon yellow-green — for dinosaur & safari parties.'],
+    voltLime: ['Sunshine Yellow', 'Happy sunshine yellow — for dinosaur & safari parties.'],
     arcticBlue: ['Ice Blue', 'Crystal-clear light blue — for snow princess & ocean parties.'],
+    royal: ['Royal Blue', 'Vivid cobalt blue — for space & superhero parties.'],
   }},
 }};"""
 
@@ -70,10 +71,11 @@ L_AR = f"""const L = {{
   loading: 'ننفخ البالونات',
   starting: 'لتبدأ الحفلة',
   themes: {{
-    roseGold: ['الأزرق الملكي', 'بالونات بالأزرق الكوبالتي الزاهي على خلفية بيضاء لؤلؤية.'],
+    roseGold: ['المرجاني', 'درجات المرجاني والخوخي الدافئة — بداية مبهجة تناسب كل ثيم.'],
     pinkBlush: ['وردي السكاكر', 'درجات الوردي والفراولة اللطيفة — لحفلات الأميرات ووحيد القرن.'],
-    voltLime: ['أصفر ليموني', 'أصفر مخضرّ نيون مفعم بالحيوية — لحفلات الديناصورات والسفاري.'],
+    voltLime: ['أصفر شمسي', 'أصفر مشمس مبهج — لحفلات الديناصورات والسفاري.'],
     arcticBlue: ['أزرق جليدي', 'أزرق فاتح صافٍ كالكريستال — لحفلات أميرة الثلج والبحر.'],
+    royal: ['الأزرق الملكي', 'أزرق كوبالتي زاهٍ — لحفلات الفضاء والأبطال الخارقين.'],
   }},
 }};"""
 
@@ -441,7 +443,7 @@ def build(lang):
     swap(' title="English">', ' title="English" aria-current="page">' if lang == 'en' else ' title="English">')
     if lang == 'ar':
         swap(' title="العربية">', ' title="العربية" aria-current="page">')
-        swap('family=Raleway:wght@400;500;600;700;900&display=swap', 'family=Raleway:wght@400;500;600;700;900&family=Cairo:wght@400;500;600;700;900&display=swap')
+        swap('family=JetBrains+Mono:wght@500;700&display=swap', 'family=JetBrains+Mono:wght@500;700&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap')
 
     os.makedirs(os.path.join(ROOT, lang), exist_ok=True)
     open(os.path.join(ROOT, lang, 'index.html'), 'w', encoding='utf-8').write(out)
