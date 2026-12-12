@@ -758,9 +758,10 @@ html[lang="ar"] .l-count{font-style:normal}
 .i-h{font-family:Epilogue,Arial,sans-serif;font-weight:900;font-size:1.66vw;line-height:1.2;letter-spacing:0;margin:0}
 .i-title{display:block;margin-top:1.45vw}
 .i-nav{display:flex;flex-direction:column;align-items:flex-start;gap:.93vw;margin-top:1.3vw;font-size:1.075vw;line-height:1.35}
-.i-logo{position:absolute;inset-inline-start:40.33vw;top:7.7vw;width:17vw;text-align:center}
-.i-logo b{display:block;font-family:Epilogue,Arial,sans-serif;font-weight:900;font-size:4.45vw;line-height:.86;letter-spacing:.01em}
-.i-logo small{display:block;margin-top:.7vw;font-size:.88vw;letter-spacing:.06em}
+.i-brand{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:6.4vw;margin-bottom:1.6vw}
+.i-word b{display:block;font-family:Epilogue,Arial,sans-serif;font-weight:900;font-size:2.7vw;line-height:.88;letter-spacing:.01em}
+.i-word small{display:block;margin-top:.6vw;font-size:.88vw;letter-spacing:.06em}
+.i-mark img{display:block;width:6.4vw;height:6.4vw}
 .intro-r{position:absolute;inset-inline-start:74.3vw;top:6.54vw}
 .i-lines{display:flex;flex-direction:column;align-items:flex-start;margin-top:1.45vw;white-space:nowrap}
 .i-note{margin:1.05vw 0 0;font-size:.733vw;line-height:1.4;white-space:nowrap}
@@ -775,12 +776,13 @@ header.over-intro{opacity:0!important;transform:translateY(-24px)!important;poin
 header.over-intro > *{pointer-events:none!important}
 html[lang="ar"] .intro{font-family:"IBM Plex Sans Arabic",'DM Sans',Arial,sans-serif}
 html[lang="ar"] .i-h{font-family:"IBM Plex Sans Arabic",Epilogue,Arial,sans-serif;font-weight:600}
-html[lang="ar"] .i-logo b{font-family:Epilogue,Arial,sans-serif;font-weight:900;letter-spacing:.01em!important}
+html[lang="ar"] .i-word b{font-family:Epilogue,Arial,sans-serif;font-weight:900;letter-spacing:.01em!important}
 @media(max-width:700px){
   .intro{display:flex;flex-direction:column;gap:36px;min-height:100svh;padding:40px 24px 0;background:#f0eefa}
-  .i-logo{position:static;order:0;align-self:flex-start;width:210px;max-width:75%;margin-bottom:4px;text-align:start}
-  .i-logo b{font-size:44px}
-  .i-logo small{margin-top:8px;font-size:13px}
+  .i-brand{height:auto;margin-bottom:28px}
+  .i-word b{font-size:44px}
+  .i-word small{margin-top:8px;font-size:13px}
+  .i-mark img{width:96px;height:96px}
   .intro-l{order:1;margin:0;width:100%}
   .i-tag{height:30px;padding:6px 11px;font-size:14px}
   .i-h{font-size:clamp(22px,6.3vw,30px);line-height:1.25}
@@ -852,12 +854,13 @@ html[lang="ar"] .i-logo b{font-family:Epilogue,Arial,sans-serif;font-weight:900;
   <section class="intro" id="intro" aria-label="مقدمة بارتي مارتي">
     <div class="i-bg" aria-hidden="true"><video muted playsinline preload="auto" data-src="/intro/intro-scrub.mp4"></video></div>
     <div class="intro-l">
+      <a class="i-brand i-word" href="#hero" aria-label="Parti Marti"><b>PARTI<br>MARTI</b><small>by Oyun Moyun</small></a>
       <span class="i-tag">تخططون لحفلة؟</span>
       <p class="i-h i-title">أنتم تحلمون،<br>ونحن نزيّن</p>
       <nav class="i-nav"><a href="#paketler">الباقات</a><a href="#galeri">المعرض</a><a href="#sss">الأسئلة الشائعة</a><a href="#teklif">اطلب عرضًا</a></nav>
     </div>
-    <a class="i-logo" href="#hero" aria-label="Parti Marti"><b>PARTI<br>MARTI</b><small>by Oyun Moyun</small></a>
     <div class="intro-r">
+      <a class="i-brand i-mark" href="#hero"><img src="/images/brand/partimarti-logo.webp" alt="Parti Marti logo" width="480" height="480" /></a>
       <span class="i-tag">تواصلوا معنا</span>
       <p class="i-h i-lines"><span>لنخطط لحفلتكم</span><span>معًا*</span></p>
       <p class="i-note">*في يالوفا وتشيفتليكوي وكاديكوي · يوميًا <span class="ltr">09:00–20:00</span></p>
