@@ -745,6 +745,60 @@ html[lang="ar"] .l-count{font-style:normal}
 
 @media (prefers-reduced-motion:reduce){.track{animation:none}.rv,.fu,.hi{transition:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 </style>
+
+<style>
+/* ================= INTRO — gaze hero (before the balloons) ================= */
+@font-face{font-family:'DM Sans';src:url('/fonts/DMSans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Epilogue;src:url('/fonts/Epilogue-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+.intro{position:relative;z-index:20;min-height:100vh;padding-top:6.54vw;isolation:isolate;overflow:hidden;background:#dfe4f2;color:#080909;font-family:'DM Sans',Arial,sans-serif;font-weight:400;font-synthesis:none;pointer-events:auto}
+.intro a{color:inherit;text-decoration:none}
+.intro a:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.intro-l{margin-inline-start:8.65vw;width:25vw}
+.i-tag{display:inline-flex;align-items:center;border-radius:100px;background:#f7f8fa;padding:.39vw .61vw;font-size:.88vw;line-height:1.2;height:1.9vw;white-space:nowrap}
+.i-h{font-family:Epilogue,Arial,sans-serif;font-weight:900;font-size:1.66vw;line-height:1.2;letter-spacing:0;margin:0}
+.i-title{display:block;margin-top:1.45vw}
+.i-nav{display:flex;flex-direction:column;align-items:flex-start;gap:.93vw;margin-top:1.3vw;font-size:1.075vw;line-height:1.35}
+.i-logo{position:absolute;inset-inline-start:40.33vw;top:7.7vw;width:17vw;text-align:center}
+.i-logo b{display:block;font-family:Epilogue,Arial,sans-serif;font-weight:900;font-size:4.45vw;line-height:.86;letter-spacing:.01em}
+.i-logo small{display:block;margin-top:.7vw;font-size:.88vw;letter-spacing:.06em}
+.intro-r{position:absolute;inset-inline-start:74.3vw;top:6.54vw}
+.i-lines{display:flex;flex-direction:column;align-items:flex-start;margin-top:1.45vw;white-space:nowrap}
+.i-note{margin:1.05vw 0 0;font-size:.733vw;line-height:1.4;white-space:nowrap}
+.i-soc{display:flex;align-items:center;gap:1.43vw;margin-top:1.61vw}
+.i-soc a,.i-soc svg{display:block;width:1.71vw;height:1.71vw}
+.i-soc svg.i{fill:none;stroke:currentColor}
+.i-lang{display:flex;gap:.9vw;margin-top:1.2vw;font-size:.733vw;letter-spacing:.08em}
+.i-lang a[aria-current]{text-decoration:underline;text-underline-offset:3px}
+.i-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.i-bg video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+header.over-intro{opacity:0!important;transform:translateY(-24px)!important;pointer-events:none!important}
+header.over-intro > *{pointer-events:none!important}
+html[lang="ar"] .intro{font-family:"IBM Plex Sans Arabic",'DM Sans',Arial,sans-serif}
+html[lang="ar"] .i-h{font-family:"IBM Plex Sans Arabic",Epilogue,Arial,sans-serif;font-weight:600}
+html[lang="ar"] .i-logo b{font-family:Epilogue,Arial,sans-serif;font-weight:900;letter-spacing:.01em!important}
+@media(max-width:700px){
+  .intro{display:flex;flex-direction:column;gap:36px;min-height:100svh;padding:40px 24px 0;background:#f0eefa}
+  .i-logo{position:static;order:0;align-self:flex-start;width:210px;max-width:75%;margin-bottom:4px;text-align:start}
+  .i-logo b{font-size:44px}
+  .i-logo small{margin-top:8px;font-size:13px}
+  .intro-l{order:1;margin:0;width:100%}
+  .i-tag{height:30px;padding:6px 11px;font-size:14px}
+  .i-h{font-size:clamp(22px,6.3vw,30px);line-height:1.25}
+  .i-title,.i-lines{margin-top:19px}
+  .i-nav{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:20px;font-size:17px;line-height:1.4}
+  .i-nav a{display:flex;align-items:center;min-height:44px}
+  .intro-r{position:static;order:2;width:100%}
+  .i-lines{gap:4px;white-space:normal}
+  .i-note{max-width:34ch;margin:16px 0 0;font-size:14px;line-height:1.5;white-space:normal}
+  .i-soc{gap:18px;margin-top:20px}
+  .i-soc a{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+  .i-soc svg{width:30px;height:30px}
+  .i-soc a:first-child{margin-inline-start:-7px}
+  .i-lang{gap:16px;margin-top:8px;font-size:14px}
+  .i-lang a{display:flex;align-items:center;min-height:44px}
+  .i-bg{position:relative;inset:auto;order:3;z-index:auto;flex:none;align-self:center;width:calc(100% + 48px);aspect-ratio:4/3;margin-top:-16px}
+}
+</style>
 </head>
 <body>
 
@@ -794,6 +848,27 @@ html[lang="ar"] .l-count{font-style:normal}
 </header>
 
 <main>
+  <!-- 00 INTRO — gaze hero, then the balloons -->
+  <section class="intro" id="intro" aria-label="Parti Marti intro">
+    <div class="i-bg" aria-hidden="true"><video muted playsinline preload="auto" data-src="/intro/intro-scrub.mp4"></video></div>
+    <div class="intro-l">
+      <span class="i-tag">planning a party?</span>
+      <p class="i-h i-title">you dream it,<br>we decorate it</p>
+      <nav class="i-nav"><a href="#paketler">Packages</a><a href="#galeri">Gallery</a><a href="#sss">FAQ</a><a href="#teklif">Get a quote</a></nav>
+    </div>
+    <a class="i-logo" href="#hero" aria-label="Parti Marti"><b>PARTI<br>MARTI</b><small>by Oyun Moyun</small></a>
+    <div class="intro-r">
+      <span class="i-tag">say hello</span>
+      <p class="i-h i-lines"><span>let’s plan your</span><span>party together*</span></p>
+      <p class="i-note">*in Yalova, Çiftlikköy and Kadıköy · daily 09:00–20:00</p>
+      <div class="i-soc">
+        <a href="https://instagram.com/partimarti.tr" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i"><use href="#i-instagram"/></svg></a>
+        <a href="#" class="wa-link" aria-label="WhatsApp"><svg class="wa-ic" viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+        <a href="https://www.google.com/maps/dir//J7R5%2BVP+Yalova+Merkez,+Yalova" target="_blank" rel="noopener" aria-label="Directions"><svg class="i"><use href="#i-pin"/></svg></a>
+      </div>
+      <nav class="i-lang" aria-label="Language"><a href="/" hreflang="tr" lang="tr">TR</a><a href="/en/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/ar/" hreflang="ar" lang="ar">AR</a></nav>
+    </div>
+  </section>
   <!-- 01 HERO -->
   <section class="sec" id="hero">
     <div class="hero-row">
@@ -1281,6 +1356,59 @@ setTimeout(() => {
   document.body.classList.add('ready');
 }, 6000);
 </script>
+<script>
+/* ================= INTRO — cursor picks the frame where the character looks at it ================= */
+(() => {
+  const intro = document.getElementById('intro'); if (!intro) return;
+  const video = intro.querySelector('video');
+  const hdrEl = document.querySelector('header');
+  const GAZE = [[0.037186,2.54167],[0.130722,2.58333],[0.234912,2.625],[0.321399,2.66667],[0.419378,2.70833],[0.493296,2.75],[0.597784,2.79167],[0.763067,2.83333],[0.778708,2.875],[0.878749,2.91667],[0.993308,2.95833],[1.262791,3.0],[1.388902,3.04167],[1.466609,0.25],[1.473318,0.29167],[1.520011,3.08333],[1.53824,0.33333],[1.6056,0.375],[1.640696,3.125],[1.691747,0.41667],[1.779194,0.45833],[1.869867,0.5],[1.984485,0.54167],[2.07265,0.58333],[2.183915,0.625],[2.267155,0.66667],[2.36138,0.70833],[2.44749,0.75],[2.517676,0.79167],[2.605329,0.83333],[2.670889,0.875],[2.809991,0.91667],[2.918365,0.95833],[3.134177,1.0],[3.240289,1.04167],[3.35949,1.08333],[3.464119,1.125],[3.549317,1.16667],[3.663539,1.20833],[3.78152,1.25],[3.878742,1.29167],[3.989446,1.33333],[4.066996,1.375],[4.225574,1.45833],[4.260255,1.41667],[4.276468,1.5],[4.404025,1.54167],[4.487075,1.58333],[4.552949,1.625],[4.628837,1.66667],[4.701131,1.70833],[4.773675,1.75],[4.833089,1.79167],[4.894145,1.83333],[4.962593,1.875],[5.028737,1.91667],[5.090028,1.95833],[5.212041,2.0],[5.28302,2.04167],[5.349352,2.08333],[5.412121,2.125],[5.473636,2.16667],[5.573871,2.20833],[5.656364,2.25],[5.759153,2.29167],[5.85261,2.33333],[5.938647,2.375],[6.048453,2.41667],[6.153327,2.45833],[6.222603,2.5]];
+  const TAU = Math.PI * 2;
+  const wrap = a => (a % TAU + TAU) % TAU;
+  const timeForAngle = angle => {
+    const t = wrap(angle); let best = GAZE[0][1], bestD = Infinity;
+    for (const [a, time] of GAZE) { const d0 = Math.abs(t - a), d = Math.min(d0, TAU - d0); if (d < bestD) { bestD = d; best = time; } }
+    return best + 1 / 240;
+  };
+  let frame = 0, desired = 0, pointer = null;
+  const mobile = matchMedia('(max-width: 700px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const seek = () => {
+    frame = 0;
+    if (mobile.matches || video.readyState < 2 || video.seeking) return;
+    if (Math.abs(video.currentTime - desired) > 1 / 48) video.currentTime = Math.min(desired, video.duration - 1 / 24);
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(seek); };
+  const updateTarget = () => {
+    if (mobile.matches || !pointer) return;
+    const r = video.getBoundingClientRect();
+    const s = Math.max(r.width / 1920, r.height / 1080);
+    const ex = r.left + r.width / 2 + (948 - 960) * s;
+    const ey = r.top + r.height / 2 + (418 - 540) * s;
+    const dx = pointer.x - ex, dy = pointer.y - ey;
+    if (Math.hypot(dx, dy) > 8) { desired = timeForAngle(Math.atan2(dy, dx)); schedule(); }
+  };
+  const ready = () => {
+    video.loop = mobile.matches;
+    if (mobile.matches && !reduced.matches) video.play().catch(() => {});
+    else { video.pause(); if (!mobile.matches) { updateTarget(); schedule(); } }
+  };
+  const syncHeader = () => hdrEl && hdrEl.classList.toggle('over-intro', window.scrollY < intro.offsetHeight - 140);
+  video.addEventListener('seeked', schedule);
+  video.addEventListener('loadeddata', ready);
+  mobile.addEventListener('change', ready);
+  reduced.addEventListener('change', ready);
+  window.addEventListener('pointermove', e => { pointer = { x: e.clientX, y: e.clientY }; updateTarget(); }, { passive: true });
+  window.addEventListener('resize', () => { updateTarget(); syncHeader(); });
+  window.addEventListener('scroll', () => { updateTarget(); syncHeader(); }, { passive: true });
+  syncHeader();
+  // Load the clip into memory so frame seeking works even where the host ignores Range requests.
+  const src = video.dataset.src;
+  fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); })
+    .then(b => { video.src = URL.createObjectURL(b); })
+    .catch(() => { video.src = src; });
+})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 
@@ -1324,7 +1452,8 @@ let bgStage = -1, scrollQueued = false;
 const updateProgress = () => {
   scrollQueued = false;
   const vh = window.innerHeight || 1;
-  const progress = window.scrollY / vh;
+  const introEl = document.getElementById('intro');
+  const progress = Math.max(0, window.scrollY - (introEl ? introEl.offsetHeight : 0)) / vh;
   control.progress = progress;
   stageBox.classList.toggle('off', window.scrollY > document.getElementById('bolge').offsetTop - vh * 0.6);
   const stage = progress > 1.55 ? 2 : progress > 0.7 ? 1 : 0;
