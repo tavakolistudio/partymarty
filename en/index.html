@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+<script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; document.documentElement.classList.add('is-loading');</script>
+<style>html.is-loading,html.is-loading body{overflow:hidden}</style>
 <title>Parti Marti | Birthday Party Decoration in Yalova, Çiftlikköy & Kadıköy</title>
 <meta name="description" content="Kids' birthday party decoration in central Yalova, Çiftlikköy and Kadıköy: concept balloons, cartoon character decor, cake tables and full party setup." />
 <link rel="canonical" href="https://partimarti.com.tr/en/" />
@@ -805,6 +806,15 @@ html[lang="ar"] .i-word b{font-family:Epilogue,Arial,sans-serif;font-weight:900;
   .i-lang{order:8;flex:0 0 auto;gap:4px;font-size:13px}
   .i-lang a{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:44px}
 }
+.to-top{position:fixed;right:18px;bottom:86px;z-index:35;width:48px;height:48px;border-radius:999px;display:grid;place-items:center;padding:0;cursor:pointer;
+  background:rgba(255,253,250,.95);color:#2b1b2d;border:1px solid rgba(43,27,61,.14);box-shadow:0 10px 24px -10px rgba(43,27,61,.35);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{transform:translateY(-2px)}
+.to-top:focus-visible{outline:2px solid #2b1b2d;outline-offset:3px}
+.to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[dir="rtl"] .to-top{bottom:18px}
+@media (max-width:767px){.to-top,[dir="rtl"] .to-top{right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -1136,6 +1146,8 @@ html[lang="ar"] .i-word b{font-family:Epilogue,Arial,sans-serif;font-weight:900;
 
 <a class="wa-float wa-link" href="#" aria-label="Message us on WhatsApp" data-msg="Hello Parti Marti, I'd like some information about birthday decoration."><svg class="wa-ic" viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
 
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
 <!-- Mobile action bar -->
 <nav class="actbar" aria-label="Quick contact">
   <a href="tel:+905524563599"><svg class="i"><use href="#i-phone"/></svg>Call</a>
@@ -1371,25 +1383,36 @@ setTimeout(() => {
   // Always open at the top (the intro): ignore the browser's remembered scroll
   // position and the old #hero/#intro brand-link hashes. Real deep links
   // (#galeri, #teklif, ...) still work.
-  // iOS Safari can re-apply a remembered position late (after load, or when a
-  // tab is restored), so keep the page pinned to the top until the visitor
-  // touches, scrolls or types themselves.
+  // Always open at the top (the intro). Page scrolling is locked while the
+  // loading screen shows (a swipe there used to scroll the page unseen), any
+  // #hash in the opening link is dropped, and the browser's remembered
+  // position is ignored. After the loader, keep the top pinned for a moment
+  // in case iOS Safari re-applies an old position, until the visitor scrolls.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const isReady = () => document.body.classList.contains('ready');
   let userMoved = false;
-  const markUser = () => { userMoved = true; };
-  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, markUser, { passive: true, once: true }));
-  const wantsTop = () => { const h = location.hash; return !h || h === '#hero' || h === '#intro'; };
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, () => { if (isReady()) userMoved = true; }, { passive: true }));
   const startAtTop = () => {
-    if (userMoved || !wantsTop()) return;
+    if (userMoved) return;
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     if (window.scrollY !== 0) window.scrollTo(0, 0);
   };
   const holdTop = () => { startAtTop(); [50, 250, 600, 1200, 2000, 3500].forEach(ms => setTimeout(startAtTop, ms)); };
-  holdTop();
-  window.addEventListener('load', holdTop);
-  window.addEventListener('pageshow', () => { userMoved = false; holdTop(); });
-  new MutationObserver(() => { if (document.body.classList.contains('ready')) startAtTop(); })
+  const unlock = () => { document.documentElement.classList.remove('is-loading'); holdTop(); };
+  startAtTop();
+  window.addEventListener('load', startAtTop);
+  window.addEventListener('pageshow', e => { if (e.persisted) { userMoved = false; holdTop(); } });
+  if (isReady()) unlock();
+  else new MutationObserver((_, obs) => { if (isReady()) { obs.disconnect(); unlock(); } })
     .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(() => document.documentElement.classList.remove('is-loading'), 8000); // never leave the page locked
+  // back-to-top arrow: shows once the intro is scrolled past
+  const toTop = document.getElementById('toTop');
+  if (toTop) {
+    const syncTop = () => toTop.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
+    toTop.addEventListener('click', () => { userMoved = true; window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    window.addEventListener('scroll', syncTop, { passive: true }); syncTop();
+  }
   const video = intro.querySelector('video');
   const hdrEl = document.querySelector('header');
   const GAZE = [[0.037186,2.54167],[0.130722,2.58333],[0.234912,2.625],[0.321399,2.66667],[0.419378,2.70833],[0.493296,2.75],[0.597784,2.79167],[0.763067,2.83333],[0.778708,2.875],[0.878749,2.91667],[0.993308,2.95833],[1.262791,3.0],[1.388902,3.04167],[1.466609,0.25],[1.473318,0.29167],[1.520011,3.08333],[1.53824,0.33333],[1.6056,0.375],[1.640696,3.125],[1.691747,0.41667],[1.779194,0.45833],[1.869867,0.5],[1.984485,0.54167],[2.07265,0.58333],[2.183915,0.625],[2.267155,0.66667],[2.36138,0.70833],[2.44749,0.75],[2.517676,0.79167],[2.605329,0.83333],[2.670889,0.875],[2.809991,0.91667],[2.918365,0.95833],[3.134177,1.0],[3.240289,1.04167],[3.35949,1.08333],[3.464119,1.125],[3.549317,1.16667],[3.663539,1.20833],[3.78152,1.25],[3.878742,1.29167],[3.989446,1.33333],[4.066996,1.375],[4.225574,1.45833],[4.260255,1.41667],[4.276468,1.5],[4.404025,1.54167],[4.487075,1.58333],[4.552949,1.625],[4.628837,1.66667],[4.701131,1.70833],[4.773675,1.75],[4.833089,1.79167],[4.894145,1.83333],[4.962593,1.875],[5.028737,1.91667],[5.090028,1.95833],[5.212041,2.0],[5.28302,2.04167],[5.349352,2.08333],[5.412121,2.125],[5.473636,2.16667],[5.573871,2.20833],[5.656364,2.25],[5.759153,2.29167],[5.85261,2.33333],[5.938647,2.375],[6.048453,2.41667],[6.153327,2.45833],[6.222603,2.5]];
