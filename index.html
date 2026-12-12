@@ -778,27 +778,31 @@ html[lang="ar"] .intro{font-family:"IBM Plex Sans Arabic",'DM Sans',Arial,sans-s
 html[lang="ar"] .i-h{font-family:"IBM Plex Sans Arabic",Epilogue,Arial,sans-serif;font-weight:600}
 html[lang="ar"] .i-word b{font-family:Epilogue,Arial,sans-serif;font-weight:900;letter-spacing:.01em!important}
 @media(max-width:700px){
-  .intro{display:flex;flex-direction:column;gap:36px;min-height:100svh;padding:40px 24px 0;background:#f0eefa}
-  .i-brand{height:auto;margin-bottom:28px}
-  .i-word b{font-size:44px}
-  .i-word small{margin-top:8px;font-size:13px}
-  .i-mark img{width:96px;height:96px}
-  .intro-l{order:1;margin:0;width:100%}
-  .i-tag{height:30px;padding:6px 11px;font-size:14px}
-  .i-h{font-size:clamp(22px,6.3vw,30px);line-height:1.25}
-  .i-title,.i-lines{margin-top:19px}
-  .i-nav{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:20px;font-size:17px;line-height:1.4}
-  .i-nav a{display:flex;align-items:center;min-height:44px}
-  .intro-r{position:static;order:2;width:100%}
-  .i-lines{gap:4px;white-space:normal}
-  .i-note{max-width:34ch;margin:16px 0 0;font-size:14px;line-height:1.5;white-space:normal}
-  .i-soc{gap:18px;margin-top:20px}
+  /* mobile: brand row (wordmark | logo) → character → headline + menu → contact row */
+  .intro{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:20px 0;min-height:auto;padding:28px 20px calc(100px + env(safe-area-inset-bottom));background:#f0eefa}
+  .intro-l,.intro-r{display:contents}
+  .intro-l > *,.intro-r > *{flex:0 0 100%;order:9;margin:0}
+  .i-brand{height:auto;margin:0}
+  .i-word{order:0;flex:1 1 auto}
+  .i-word b{font-size:34px;line-height:.9}
+  .i-word small{margin-top:6px;font-size:12px}
+  .i-mark{order:1;flex:0 0 auto}
+  .i-mark img{width:76px;height:76px}
+  .i-bg{position:relative;inset:auto;order:2;z-index:auto;flex:0 0 calc(100% + 40px);margin:0 -20px;aspect-ratio:4/3}
+  .intro-l .i-tag{order:3;flex:0 0 auto;margin-top:4px}
+  .i-tag{height:30px;padding:6px 12px;font-size:14px}
+  .i-h{font-size:clamp(24px,7.4vw,30px);line-height:1.15}
+  .i-title{order:4;margin-top:-6px}
+  .i-nav{order:5;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:16px;line-height:1.3}
+  .i-nav a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:100px;background:#f7f8fa}
+  .intro-r .i-tag,.i-lines{display:none}
+  .i-note{order:6;max-width:none;font-size:13px;line-height:1.5;white-space:normal;opacity:.8}
+  .i-soc{order:7;flex:1 1 auto;gap:6px}
   .i-soc a{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
-  .i-soc svg{width:30px;height:30px}
-  .i-soc a:first-child{margin-inline-start:-7px}
-  .i-lang{gap:16px;margin-top:8px;font-size:14px}
-  .i-lang a{display:flex;align-items:center;min-height:44px}
-  .i-bg{position:relative;inset:auto;order:3;z-index:auto;flex:none;align-self:center;width:calc(100% + 48px);aspect-ratio:4/3;margin-top:-16px}
+  .i-soc svg{width:26px;height:26px}
+  .i-soc a:first-child{margin-inline-start:-9px}
+  .i-lang{order:8;flex:0 0 auto;gap:4px;font-size:13px}
+  .i-lang a{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:44px}
 }
 </style>
 </head>
